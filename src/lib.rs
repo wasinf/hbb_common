@@ -227,6 +227,10 @@ pub fn get_version_from_url(url: &str) -> String {
 
 pub fn gen_version() {
     println!("cargo:rerun-if-changed=Cargo.toml");
+    // Ensure build date updates when source changes (not only Cargo.toml).
+    println!("cargo:rerun-if-changed=src");
+    println!("cargo:rerun-if-changed=libs");
+    println!("cargo:rerun-if-changed=flutter");
     use std::io::prelude::*;
     let mut file = File::create("./src/version.rs").unwrap();
     for line in read_lines("Cargo.toml").unwrap().flatten() {
